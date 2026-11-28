@@ -1,0 +1,7 @@
+target/
+tomcat-work/
+tomcat.8085/
+*.class
+*.log
+data/*.lock.db
+data/*.mv.db
