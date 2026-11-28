@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Akhila Mart - Online Shopping Application (Flipkart Inspired)
 > **Full Stack Development 2 (FSD-2) Academic Project with JSP, Servlets, and JDBC**
 
@@ -155,3 +156,7 @@ onlineshoppingapp2/
 - **`products`**: `(id, name, category, brand, price, original_price, discount_percent, image_url, description, rating, reviews_count, stock, assured)`
 - **`cart`**: `(id, user_id, product_id, quantity)`
 - **`orders`**: `(id, order_id, user_id, customer_name, delivery_address, phone_number, total_amount, payment_method, status, created_at)`
+=======
+# onlineshoppingapp2
+OnlineShopping web application
+>>>>>>> 04a039b8ab83ee3baa4ec1f9b2945c33d5222f7a
