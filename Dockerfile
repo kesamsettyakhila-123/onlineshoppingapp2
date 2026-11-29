@@ -1,19 +1,13 @@
-
-FROM maven:3.9.9-eclipse-temurin-17 AS build
-
+FROM maven:3.9-eclipse-temurin-17 AS build
 WORKDIR /app
-
 COPY pom.xml .
 COPY src ./src
-
-RUN mvn -B -DskipTests package
-
-FROM tomcat:10.1-jdk17-temurin
-
-RUN rm -rf /usr/local/tomcat/webapps/*
-
-COPY --from=build /app/target/*.war /usr/local/tomcat/webapps/ROOT.war
-
-EXPOSE 10000
-
-CMD ["sh", "-c", "sed -i 's/port=\"8080\"/port=\"'${PORT:-10000}'\"/' /usr/local/tomcat/conf/server.xml && catalina.sh run"]
+RUN mvn -B package dependency:copy-dependencies
+FROM eclipse-temurin:17-jre
+WORKDIR /app
+COPY --from=build /app/target/classes ./target/classes
+COPY --from=build /app/target/dependency ./target/dependency
+COPY --from=build /app/src/main/webapp ./src/main/webapp
+RUN mkdir -p /app/data
+ENV PORT=8080
+CMD ["sh","-c","java -cp 'target/classes:target/dependency/*' com.akhilakart.Main"]
